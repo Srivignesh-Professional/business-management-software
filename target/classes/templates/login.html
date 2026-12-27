@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in</title>
+<link rel="stylesheet" th:href="@{/css/app.css}"><script th:src="@{/js/ui.js}" defer></script></head>
+<body class="auth">
+<section class="auth-art" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+<div class="art-copy"><img th:src="@{/img/logo.svg}" width="56" height="56" alt=""><h2>Run your business, calmly.</h2><p>Clients, projects, tasks, people and money in one quiet place.</p>
+<ul><li>✓ Projects that create their own tasks</li><li>✓ Approvals and clear ownership</li><li>✓ Payments, spendings and live totals</li></ul></div></section>
+<main class="auth-panel"><form class="auth-card" th:classappend="${param.error} ? 'shake'" method="post" th:action="@{/login}">
+<h1>Welcome back</h1><p class="sub">Sign in with your Login ID and password.</p>
+<p class="err" th:if="${param.error}" role="alert">Login ID or password is incorrect, or the account is locked for a while.</p>
+<p class="err" th:if="${param.denied}" role="alert">Your access has changed. Please contact your administrator.</p>
+<p class="ok" th:if="${param.out}" role="status">You have been signed out.</p>
+<div class="field"><input id="loginId" name="loginId" autocomplete="username" inputmode="numeric" spellcheck="false" placeholder=" " required autofocus><label for="loginId">Login ID</label></div>
+<div class="field has-eye"><input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required><label for="password">Password</label><button class="eye" type="button" aria-label="Show password">Show</button></div>
+<button class="btn lg" type="submit">Sign in</button>
+<p class="hint">Forgot your password? Ask your administrator to reset it.</p></form></main></body></html>

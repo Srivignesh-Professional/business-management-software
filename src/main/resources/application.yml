@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    {
+      url: "${DB_URL:jdbc:postgresql://ep-red-dew-bsx0r5b7-pooler.c-7.ap-southeast-1.aws.neon.tech:5432/neondb?sslmode=require&channel_binding=require&currentSchema=bms_prod}",
+      username: "${DB_USERNAME:neondb_owner}",
+      password: "${DB_PASSWORD:npg_3BWjNu0xLVfn}",
+      driver-class-name: org.postgresql.Driver
+    }
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  jackson.time-zone: UTC
+  servlet.multipart: {max-file-size: 1MB, max-request-size: 2MB}
+server:
+  forward-headers-strategy: framework
+  servlet.session.cookie: {secure: "${COOKIE_SECURE:false}", http-only: true, same-site: lax}
+management.endpoints.web.exposure.include: health
+bms:
+  demo-data:
+    enabled: ${DEMO_DATA_ENABLED:false}
+    password: ${DEMO_DATA_PASSWORD:Password12#}
+  superadmin:
+    login-id: ${SUPERADMIN_LOGIN_ID:10001}
+    name: ${SUPERADMIN_NAME:Super Admin}
+    email: ${SUPERADMIN_EMAIL:vigneshprofessional2703@gmail.com}
+    password: ${SUPERADMIN_PASSWORD:Vicky#02}

@@ -1,0 +1,5 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" lang="en"><head th:replace="~{layouts/shell :: head(${title})}"></head>
+<body><th:block th:if="${admin}"><aside th:replace="~{layouts/shell :: side('calendar')}"></aside></th:block><th:block th:unless="${admin}"><aside th:replace="~{layouts/shell :: eside('calendar')}"></aside></th:block>
+<main><header><h1>Calendar</h1><p><small th:text="${admin} ? 'Task due dates and schedules. Overdue tasks carry a warning mark.' : 'Your task due dates. Overdue tasks carry a warning mark.'"></small></p></header>
+<div class="card"><div id="cal" th:attr="data-events=${events}"></div></div>
+<script th:src="@{/js/fullcalendar.min.js}" defer></script><script th:src="@{/js/calendar.js}" defer></script></main></body></html>

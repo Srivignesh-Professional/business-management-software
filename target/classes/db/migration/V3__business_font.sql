@@ -1,0 +1,1 @@
+ALTER TABLE business ADD COLUMN font_family VARCHAR(40) NOT NULL DEFAULT 'Inter', ADD COLUMN font_style VARCHAR(6) NOT NULL DEFAULT 'normal';
